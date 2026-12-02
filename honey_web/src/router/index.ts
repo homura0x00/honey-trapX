@@ -42,9 +42,12 @@ const router = createRouter({
             ]
         },
         {
-            path: '/auth/login',
+            path: '/auth',
             name: 'Login',
-            component: () => import('../pages/LoginPage.vue'),
+            component: () => import('../layouts/AuthLayout.vue'),
+            children: [
+                {path: 'login', component: () => import('../pages/LoginPage.vue')}
+            ]
         }
     ],
 })

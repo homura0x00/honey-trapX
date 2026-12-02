@@ -5,7 +5,7 @@
       breakpoint="xl"
       style="margin: 10px; border-radius: 5px"
     >
-      <div class="logo" style="width: 100%; display: flex; justify-items: center; align-items: center;">
+      <div class="logo">
         Honey
       </div>
       <a-menu
@@ -163,6 +163,16 @@ const props = defineProps<{
   height: calc(100% - 2px);
   background: var(--color-bg-1);
   border: 1px solid var(--color-border);
+}
+.layout-demo :deep(.arco-layout-sider) .logo {
+  height: 32px;
+  margin: 12px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center;    /* 垂直居中 */
+  overflow: hidden;       /* 侧边栏折叠时防止文字/图标溢出 */
+  white-space: nowrap;    /* 防止文字换行 */
 }
 .layout-demo :deep(.arco-menu-item)  {
   color: var(--color-text-4);
