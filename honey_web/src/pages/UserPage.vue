@@ -3,7 +3,7 @@ import BasicLayout from '@/layouts/BasicLayout.vue';
 import {
   House,
   MonitorCog,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 const userMenuList = [
   { title: "Home", icon: House, href: "/dashboard" },

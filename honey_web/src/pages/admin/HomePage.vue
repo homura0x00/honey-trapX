@@ -46,7 +46,7 @@
           <DateLineECharts />
         </div>
       </div>
-  
+
     </div>
   </div>
 </template>
@@ -54,7 +54,7 @@
 <script setup lang="ts">
 import DateLineECharts from "@/components/DateLineECharts.vue";
 import StatCard from "@/components/StatCard.vue";
-import { Workflow } from "lucide-vue-next";
+import { Workflow } from "@lucide/vue";
 import { reactive, ref } from "vue";
 const nodes = ref<number>(32);
 

@@ -4,59 +4,47 @@ const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
         {
-            path: '/admin',
+            path: '/',
             name: 'Admin',
-            component: () => import('../views/AdminView.vue'),
+            component: () => import('../pages/AdminPage.vue'),
             props: true,
             children: [
                 {
                     path: '',
                     name: 'Home',
-                    component: () => import('../views/admin/HomeView.vue'),
+                    component: () => import('../pages/admin/HomePage.vue'),
                 },
                 {
                     path: 'alert',
                     name: 'Alert',
-                    component: () => import('../views/admin/AlertView.vue'),
+                    component: () => import('../pages/admin/AlertPage.vue'),
                 },
                 {
                     path: 'node',
                     name: 'Node',
-                    component: () => import('../views/admin/NodeView.vue'),
+                    component: () => import('../pages/admin/NodePage.vue'),
                 },
                 {
                     path: 'network',
                     name: 'Network',
-                    component: () => import('../views/admin/NetworkView.vue'),
+                    component: () => import('../pages/admin/NetworkPage.vue'),
                 },
                 {
                     path: 'virtual',
                     name: 'Virtual',
-                    component: () => import('../views/admin/VirtualView.vue'),
+                    component: () => import('../pages/admin/VirtualPage.vue'),
                 },
                 {
                     path: 'user',
                     name: 'User',
-                    component: () => import('../views/admin/UserManagement.vue'),
+                    component: () => import('../pages/admin/UserManagementPage.vue'),
                 }
             ]
         },
         {
-            path: '/dashboard',
-            name: 'dashboard',
-            component: () => import('../views/UserView.vue'),
-            children: [
-                {
-                    path: '',
-                    name: 'Home',
-                    component: () => import('../views/user/HomeView.vue'),
-                }
-            ]
-        },
-        {
-            path: '/',
+            path: '/auth/login',
             name: 'Login',
-            component: () => import('../views/LoginView.vue'),
+            component: () => import('../pages/LoginPage.vue'),
         }
     ],
 })

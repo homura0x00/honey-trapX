@@ -1,8 +1,11 @@
 <template>
-  <p>这是用户的容器托管页面</p>
+  <div id="login">
+    <p>Welcome</p>
+  </div>
 </template>
 
 <script setup lang="ts">
+
 </script>
 
 <style scoped>

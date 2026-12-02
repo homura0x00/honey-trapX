@@ -5,7 +5,9 @@
       breakpoint="xl"
       style="margin: 10px; border-radius: 5px"
     >
-      <div class="logo" />
+      <div class="logo" style="width: 100%; display: flex; justify-items: center; align-items: center;">
+        Honey
+      </div>
       <a-menu
         :selected-keys="[route.path]"
         :style="{ width: '100%' }"
@@ -97,7 +99,7 @@ import {
   IconCaretLeft,
   IconExport,
 } from "@arco-design/web-vue/es/icon";
-import { House } from "lucide-vue-next";
+import { House } from "@lucide/vue";
 import { ref, type Component } from "vue";
 import {useRoute} from "vue-router";
 
@@ -120,13 +122,13 @@ const handleLogout = () => {
 };
 
 // 处理菜单项点击 - 只处理叶子节点
-const onClickMenuItem = (key) => {
+const onClickMenuItem = (key: any) => {
   console.log(key)
   // console.log(route.path)
   // 找到对应的菜单配置
   const findHref = (items: MenuItem[]): string | undefined => {
     for (const item of items) {
-      if (item.title == key) return item.href;
+      if (item.href == key) return item.href;
       if (item.children) {
         const found = findHref(item.children);
         if (found) return found;
@@ -136,7 +138,9 @@ const onClickMenuItem = (key) => {
   };
 
   const href = findHref(props.menuList);
+  // console.log("href: ", href)
   if (href) {
+
     router.push({ path: href });
   }
 };
@@ -159,6 +163,16 @@ const props = defineProps<{
   height: calc(100% - 2px);
   background: var(--color-bg-1);
   border: 1px solid var(--color-border);
+}
+.layout-demo :deep(.arco-menu-item)  {
+  color: var(--color-text-4);
+}
+/* 3. 选中 (Selected) 时的颜色 */
+.layout-demo :deep(.arco-menu-item.arco-menu-selected) {
+  color: var(--color-text-1); /* 选中时的文字颜色 */
+}
+.layout-demo :deep(.arco-menu-item.arco-menu-selected) svg {
+  color: #64ffda;
 }
 .layout-demo :deep(.arco-layout-sider) .logo {
   height: 32px;

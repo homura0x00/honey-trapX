@@ -8,17 +8,17 @@ import {
   ShieldAlert,
   Workflow,
   User2,
-} from "lucide-vue-next";
+} from "@lucide/vue";
 
 const menuList = [
-  { key: "/admin", title: "Home", icon: House, href: "/admin" },
-  { key: "/admin/alert", title: "Alert", icon: ShieldAlert, href: "/admin/alert" },
-  { key: "/admin/node", title: "Node", icon: Workflow, href: "/admin/node" },
-  { key: "4", title: "Network", icon: CloudCog, href: "/admin/network" },
-  { key: "5", title: "Virtual", icon: GlobeLock, href: "/admin/virtual" },
+  { key: "/", title: "Home", icon: House, href: "/" },
+  { key: "/alert", title: "Alert", icon: ShieldAlert, href: "/alert" },
+  { key: "/node", title: "Node", icon: Workflow, href: "/node" },
+  { key: "4", title: "Network", icon: CloudCog, href: "/network" },
+  { key: "5", title: "Virtual", icon: GlobeLock, href: "/virtual" },
   { key: "6", title: "System", icon: MonitorCog, children: [
-      { key: "6_1", title: 'User', icon: User2, href: '/admin/user' }
-    ] 
+      { key: "6_1", title: 'User', icon: User2, href: '/user' }
+    ]
   },
 ];
 </script>

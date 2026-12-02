@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { type Component, defineProps } from "vue";
+import { type Component } from "vue";
 
 // 定义菜单接口
 interface MenuItem {
