@@ -11,7 +11,7 @@
           />
         </a-form-item>
         <a-form-item field="post" label="Post">
-          <a-input v-model="form.post" placeholder="please enter your post..." />
+          <a-input-password v-model="form.post" placeholder="please enter your post..." />
         </a-form-item>
         <a-form-item field="isRead">
           <a-checkbox v-model="form.isRead"> I have read the manual </a-checkbox>
@@ -20,9 +20,11 @@
           <a-button html-type="submit">Submit</a-button>
         </a-form-item>
       </a-form>
+      <div class="form-output" style="color: white;">
+        {{ form }}
+      </div>
     </div>
   </div>
-  {{ form }}
 </template>
 
 <script setup lang="ts">
