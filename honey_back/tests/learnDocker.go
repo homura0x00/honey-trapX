@@ -12,27 +12,29 @@ import (
 	"github.com/moby/moby/client"
 )
 
-type DockerManagar struct {
+type DockerManager struct {
 	cli *client.Client
 }
 
-func NewDocker() (*DockerManagar, error) {
+func NewDocker() (*DockerManager, error) {
 	cli, err := client.New(client.FromEnv)
 	if err != nil {
 		return nil, fmt.Errorf("创建 Docker 客户端失败: %w", err)
 	}
-	return &DockerManagar{cli: cli}, err
+	return &DockerManager{cli: cli}, err
 }
 
 // EnsureImage 
-func (dm *DockerManagar) EnsureImage(ctx context.Context, imageName string) error {
+func (dm *DockerManager) EnsureImage(ctx context.Context, imageName string) error {
 	rc, err := dm.cli.ImagePull(ctx, imageName, client.ImagePullOptions{})
 	if err != nil {
 		return  fmt.Errorf("")
 	}
+
+	return nil
 }
 
-func (dm *DockerManagar) CreateDoc(ctx context.Context, imageName string) {
+func (dm *DockerManager) CreateDoc(ctx context.Context, imageName string) {
 
 }
 

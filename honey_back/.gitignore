@@ -1,3 +1,6 @@
+.idea/
+.openidea/
+
 .gocache/
 .DS_Store
 data/
