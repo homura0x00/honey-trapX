@@ -5,14 +5,14 @@
     "": {
       "name": "honey_web",
       "dependencies": {
-        "@lucide/vue": "^1.82.0",
+        "@lucide/vue": "^1.88.0",
         "echarts": "^6.0.0",
         "pinia": "^3.0.3",
         "vue": "^3.5.18",
         "vue-router": "^4.5.1",
       },
       "devDependencies": {
-        "@arco-design/web-vue": "^2.57.0",
+        "@arco-design/web-vue": "^2.59.0",
         "@tsconfig/node22": "^22.0.2",
         "@types/node": "^22.16.5",
         "@vitejs/plugin-vue": "^6.0.1",
@@ -108,7 +108,7 @@
 
     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
-    "@lucide/vue": ["@lucide/vue@1.85.0", "", { "peerDependencies": { "vue": ">=3.0.1" } }, "sha512-y8KW08BgJqxE0TZOWihjWB8Ku5M/m/Odto2q7rdhXsxb7OhJrMWkNKYcz3zb4xZE0S+U2cOHFwZ/NYER/W5Crg=="],
+    "@lucide/vue": ["@lucide/vue@1.88.0", "", { "peerDependencies": { "vue": ">=3.0.1" } }, "sha512-+wtuGkpUt7XrEzVWRt7Licm5rZRuNatdHtyBjKfqNipEnqGy4I8a6nC42u3+MLNvhU90i6TQ2AqZzZHTgt2UUQ=="],
 
     "@oxc-project/runtime": ["@oxc-project/runtime@0.159.0", "", {}, "sha512-z+wJlHpqB2rsnQ5PbQlWKC7lYISlHrniQ3N5JF4LGaa+kOopx5u5DMT2P7pN12fsXFg1gVcoLdRXPRyIS61OKQ=="],
 

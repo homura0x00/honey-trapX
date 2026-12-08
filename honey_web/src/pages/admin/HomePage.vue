@@ -162,7 +162,7 @@ const dataSerive = reactive([
   grid-template-columns: repeat(5, 25%);
 }
 
-#home-view .rank-list .rank-card {
+#home-view .rank-list {
     /* width: 300px; */
     border: 1px solid gray;
     border-radius: 15px;
@@ -173,6 +173,6 @@ const dataSerive = reactive([
 #home-view .line-echart {
   padding: 15px;
   border: 1px solid gray;
-  border-radius: 10px;
+  border-radius: 15px;
 }
 </style>

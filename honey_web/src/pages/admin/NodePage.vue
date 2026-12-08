@@ -1,29 +1,39 @@
 <template>
-    <p>Node Management</p>
-    <a-input-search :style="{width:'320px'}" placeholder="Please enter something" />
-    <div :style="{marginBottom: '10px'}"></div>
-    <a-table row-key="name" :columns="columns" :data="dataList" :row-selection="rowSelection" v-model:selectedKeys="selectedKeys">
-      <template #ip="{record }">
-        <router-link :to="`/admin/network`">{{ record.ip }}</router-link>
-      </template>
-      <template #optional="{ record }">
-        <div class="optional-btn">
-          <a-button @click="handleEdit" type="text">操作</a-button>
-          <a-button @click="$modal.info({ title:'Name', content:record.name })" type="text">详情</a-button>
-          <a-button @click="handleDelete" type="text" status="danger">删除</a-button>
-        </div>
-      </template>
-    </a-table>
+  <p>Node Management</p>
+  <a-input-search :style="{ width: '320px' }" placeholder="Please enter something" />
+  <div :style="{ marginBottom: '10px' }"></div>
+  <a-table row-key="name" :columns="columns" :data="dataList" :row-selection="rowSelection"
+    v-model:selectedKeys="selectedKeys">
+    <template #ip="{ record }">
+      <router-link :to="`/admin/network`">{{ record.ip }}</router-link>
+    </template>
+    <template #optional="{ record }">
+      <div class="optional-btn">
+        <a-button @click="handleEdit" type="text">操作</a-button>
+        <a-drawer :width="340" :visible="visible" @ok="handleOk" @cancel="handleCancel" unmountOnClose>
+          <template #title> Title </template>
+          <div>You can customize modal body text by the current situation. This modal
+            will be closed immediately once you press the OK button.
+          </div>
+        </a-drawer>
+        <a-button @click="$modal.info({ title: record.name, content: record.name })" type="text">详情</a-button>
+        <a-popconfirm content="Are you sure you want to delete?" ok-text="Delete" v-on:ok="handleDelete(record.key)">
+          <a-button type="text" status="danger">
+            <icon-delete />
+          </a-button>
+        </a-popconfirm>
+      </div>
+    </template>
+  </a-table>
 </template>
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue';
 const columns = [
-  { title: '#', dataIndex: 'key' },
   { title: 'Name', dataIndex: 'name' },
   { title: 'IP', slotName: 'ip' },
   { title: 'Port', dataIndex: 'port' },
-  { title: 'Status', dataIndex: 'status'},
+  { title: 'Status', dataIndex: 'status' },
   { title: '网络数', dataIndex: 'network_count' },
   { title: '诱捕IP数', dataIndex: 'capture_ip_count' },
   { title: 'CPU/使用率', dataIndex: 'cpu_usage' },
@@ -51,13 +61,24 @@ const dataList = reactive([
 
 const selectedKeys = ref<string[]>([]);
 const rowSelection = {
-  type: 'checkbox',
   showCheckedAll: true,
 }
 
-const handleEdit = () => {}
+const handleDelete = (key: string) => { 
+  alert(key)
+}
 
-const handleDelete = () => {}
+const visible = ref(false);
+
+const handleEdit = () => {
+  visible.value = true;
+};
+const handleOk = () => {
+  visible.value = false;
+};
+const handleCancel = () => {
+  visible.value = false;
+};
 </script>
 
 <style scoped>
@@ -66,5 +87,4 @@ const handleDelete = () => {}
   display: flex;
   justify-content: space-around;
 }
-
 </style>

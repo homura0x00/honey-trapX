@@ -6,7 +6,8 @@
       style="margin: 10px; border-radius: 5px"
     >
       <div class="logo">
-        Honey
+        <Rabbit />
+        矩阵兔
       </div>
       <a-menu
         :selected-keys="[route.path]"
@@ -72,8 +73,8 @@
           </a-button>
           <a-modal
             :visible="visible"
-            @ok="handleOk"
-            @cancel="handleCancel"
+            @ok="LogoutOk"
+            @cancel="LogoutCancel"
             okText="确定"
             unmountOnClose
           >
@@ -99,9 +100,9 @@ import {
   IconCaretLeft,
   IconExport,
 } from "@arco-design/web-vue/es/icon";
-import { House } from "@lucide/vue";
 import { ref, type Component } from "vue";
 import {useRoute} from "vue-router";
+import { Rabbit } from "@lucide/vue";
 
 const route = useRoute();
 
@@ -110,11 +111,12 @@ const visible = ref(false);
 const user = ref({
   name: "admin",
 });
-const handleOk = () => {
+const LogoutOk = () => {
   visible.value = false;
-  router.push({ path: "/" });
+  Message.success("Logout Successed!")
+  router.push({ path: "/auth/login" });
 };
-const handleCancel = () => {
+const LogoutCancel = () => {
   visible.value = false;
 };
 const handleLogout = () => {
@@ -140,7 +142,6 @@ const onClickMenuItem = (key: any) => {
   const href = findHref(props.menuList);
   // console.log("href: ", href)
   if (href) {
-
     router.push({ path: href });
   }
 };
