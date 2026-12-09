@@ -56,7 +56,8 @@ func (m *Manager) CreateContainer(ctx context.Context, name, image string, hostP
 	// if err != nil {
 	// 	return "", fmt.Errorf("创建容器失败: %w", err)
 	// }
-	return resp.ID, nil
+	// return resp.ID, nil
+	return "", nil
 }
 
 func (m *Manager) StartContainer(ctx context.Context, containerID string) error {

@@ -31,6 +31,7 @@ func (dm *DockerManager) EnsureImage(ctx context.Context, imageName string) erro
 		return  fmt.Errorf("")
 	}
 
+	fmt.Println(rc)
 	return nil
 }
 
