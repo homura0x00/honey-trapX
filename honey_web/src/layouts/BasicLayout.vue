@@ -1,13 +1,16 @@
 <template>
   <a-layout class="layout-demo">
     <a-layout-sider
+      v-model:collapsed="collapsed"
       collapsible
       breakpoint="xl"
       style="margin: 10px; border-radius: 5px"
     >
       <div class="logo">
-        <Rabbit />
-        矩阵兔
+       <Rabbit color="#64ffda" style="flex-shrink: 0" />
+        <div v-if="!collapsed" class="logo-text" style="color: #64ffda; margin-left: 5px;">
+          矩阵兔
+        </div>
       </div>
       <a-menu
         :selected-keys="[route.path]"
@@ -168,7 +171,7 @@ const props = defineProps<{
 .layout-demo :deep(.arco-layout-sider) .logo {
   height: 32px;
   margin: 12px 8px;
-  background: rgba(255, 255, 255, 0.2);
+  background: transparent;
   display: flex;
   justify-content: center; /* 水平居中 */
   align-items: center;    /* 垂直居中 */
@@ -185,14 +188,7 @@ const props = defineProps<{
 .layout-demo :deep(.arco-menu-item.arco-menu-selected) svg {
   color: #64ffda;
 }
-.layout-demo :deep(.arco-layout-sider) .logo {
-  height: 32px;
-  margin: 12px 8px;
-  background: rgba(255, 255, 255, 0.2);
-}
-.layout-demo :deep(.arco-layout-sider-light) .logo {
-  background: var(--color-fill-2);
-}
+
 .layout-demo :deep(.arco-layout-header) {
   height: 44px;
   line-height: 64px;
